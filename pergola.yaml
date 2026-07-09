@@ -1,0 +1,32 @@
+version: v1
+
+components:
+  - name: shearo-scan-station
+    docker:
+      file: Dockerfile
+    ports:
+      - 8050
+    ingresses:
+      - host: shearo-scan-lousado
+        port: 8050
+    resources:
+      cpu: 500m
+      memory: 1Gi
+    env:
+      # Plain config values - TODO: confirm Pergola's schema key for
+      # non-secret env vars (only config-ref/secrets confirmed so far).
+      - name: MCAT_SERVER
+        value: "LOTM75849C02DB02.xxxxx.xxxxx.com\\LO_MCAT_HIST"
+      - name: MCAT_DATABASE
+        value: "historianandreports"
+      - name: MCAT_VIEW
+        value: "mcat_TireObject_View13"
+      - name: MAPPING_CSV_PATH
+        value: "/app/data/mapping.csv"
+      - name: MAX_SAMPLES_PER_PT
+        value: "1000"
+      # Secrets
+      - name: MCAT_USERNAME
+        config-ref: MCAT_USERNAME
+      - name: MCAT_PASSWORD
+        config-ref: MCAT_PASSWORD
